@@ -1,0 +1,5 @@
+{% load static %}
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Sampling Viewer</title><link rel="stylesheet" href="{% static 'core/site.css' %}"></head><body>
+<header class="topbar"><div class="brand"><span class="brand-mark">S</span><div><b>Sampling Viewer</b><small>Daily Sampling Schedule</small></div></div><nav>{% if user.is_authenticated %}<a href="{% url 'dashboard' %}">Dashboard</a>{% if user.is_staff %}<a href="{% url 'upload_plan' %}">Manage Plan</a><a href="/admin/">User Admin</a>{% endif %}<form method="post" action="{% url 'logout' %}" class="inline">{% csrf_token %}<button class="nav-button">Sign out</button></form>{% endif %}</nav></header>
+<main class="container">{% if messages %}<div class="messages">{% for message in messages %}<div class="message {{ message.tags }}">{{ message }}</div>{% endfor %}</div>{% endif %}{% block content %}{% endblock %}</main>
+<footer>Internal Sampling Viewer · Authorized access only</footer></body></html>
