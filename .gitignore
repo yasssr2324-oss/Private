@@ -1,0 +1,13 @@
+.env
+*.pyc
+__pycache__/
+*.sqlite3
+staticfiles/
+private_uploads/
+.venv/
+
+# Runtime data - never commit
+/data/
+private_uploads/
+*.sqlite3
+.env
